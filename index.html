@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наталья Васкевич — AI-разработчик и инженер-тестировщик</title>
+<meta name="description" content="Создаю продающие лендинги и сайты-визитки на чистом HTML/CSS с использованием AI. Кандидат технических наук.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0F0F1A;--card:#1A1A2E;--accent:#8B5CF6;--accent2:#A78BFA;--text:#F5F5F5;--muted:#9CA3AF;--border:rgba(139,92,246,.2)}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:100px 0}
+h1,h2,h3{font-weight:800;line-height:1.2}
+.gradient-text{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(15,15,26,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:16px 0}
+.header-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px}
+.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:24px;transition:color .2s}
+nav a:hover{color:var(--text)}
+
+/* Hero */
+.hero{min-height:90vh;display:flex;align-items:center;padding:80px 0}
+.hero-content{max-width:800px}
+.badge{display:inline-block;padding:8px 16px;background:rgba(139,92,246,.15);border:1px solid var(--border);border-radius:999px;font-size:14px;margin-bottom:24px}
+.hero h1{font-size:clamp(36px,6vw,64px);margin-bottom:16px}
+.hero .subtitle{font-size:clamp(18px,2.5vw,24px);margin-bottom:24px}
+.hero p{color:var(--muted);font-size:18px;margin-bottom:40px;max-width:600px}
+.btn-group{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:60px}
+.btn{padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:600;transition:all .3s;display:inline-block;border:none;cursor:pointer;font-size:16px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(139,92,246,.4)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);background:rgba(139,92,246,.1)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:600px}
+.metric-value{font-size:32px;font-weight:800;color:var(--accent)}
+.metric-label{color:var(--muted);font-size:14px}
+
+/* Section title */
+.section-title{text-align:center;margin-bottom:60px}
+.section-title h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.section-title p{color:var(--muted);font-size:18px}
+
+/* Cards grid */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;transition:all .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 20px 40px rgba(139,92,246,.15)}
+.card-icon{font-size:32px;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:12px}
+.card p{color:var(--muted)}
+
+/* Services */
+.service-card{text-align:center}
+.service-card .price{font-size:28px;font-weight:800;color:var(--accent);margin:16px 0}
+.service-card ul{list-style:none;margin:24px 0;text-align:left}
+.service-card li{padding:8px 0;color:var(--muted);border-bottom:1px solid var(--border)}
+.service-card li::before{content:"✓ ";color:var(--accent)}
+
+/* Timeline */
+.timeline{position:relative;max-width:800px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:20px;top:0;bottom:0;width:2px;background:var(--border)}
+.timeline-item{position:relative;padding-left:60px;margin-bottom:32px}
+.timeline-item::before{content:"";position:absolute;left:12px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(139,92,246,.2)}
+.timeline-year{color:var(--accent);font-weight:700;font-size:14px;margin-bottom:4px}
+.timeline-title{font-size:18px;font-weight:600;margin-bottom:4px}
+.timeline-desc{color:var(--muted)}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.contact-list{list-style:none}
+.contact-list li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
+.contact-list a{color:var(--text);text-decoration:none;transition:color .2s}
+.contact-list a:hover{color:var(--accent)}
+.contact-icon{width:40px;height:40px;background:rgba(139,92,246,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+form{display:flex;flex-direction:column;gap:16px}
+input,textarea{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;color:var(--text);font-size:16px;font-family:inherit;transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:120px;resize:vertical}
+.error{color:#ef4444;font-size:14px;display:none}
+
+/* Footer */
+footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted);text-decoration:none;margin:0 12px}
+footer a:hover{color:var(--accent)}
+
+/* Animations */
+.fade-in{opacity:0;transform:translateY(20px);transition:all .6s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  section{padding:60px 0}
+  nav{display:none}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .metrics{grid-template-columns:1fr;gap:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">Наталья<span>.code</span></div>
+    <nav>
+      <a href="#about">Обо мне</a>
+      <a href="#services">Услуги</a>
+      <a href="#credentials">Квалификация</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="badge">🟢 Доступна для заказов</div>
+      <h1>Наталья <span class="gradient-text">Васкевич</span></h1>
+      <p class="subtitle gradient-text">AI-разработчик · Инженер-тестировщик · Кандидат технических наук</p>
+      <p>Создаю продающие лендинги и сайты-визитки на чистом HTML/CSS с использованием AI-инструментов. Сроки в 3–5 раз быстрее классической разработки.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary">Заказать сайт</a>
+        <a href="https://t.me/Nataly7607" target="_blank" class="btn btn-outline">Написать в Telegram</a>
+      </div>
+      <div class="metrics">
+        <div><div class="metric-value">36ч</div><div class="metric-label">вайбкодинга</div></div>
+        <div><div class="metric-value">5+</div><div class="metric-label">проектов</div></div>
+        <div><div class="metric-value">B1</div><div class="metric-label">English</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>Опыт на стыке <span class="gradient-text">технологий и бизнеса</span></h2>
+      <p>Техническая база + экономическое мышление = сайты, которые продают</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card fade-in">
+        <div class="card-icon">🎓</div>
+        <h3>Кандидат технических наук</h3>
+        <p>Глубокая техническая база, системное мышление, умение разбирать сложные задачи.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">💰</div>
+        <h3>Финансово-экономическое образование</h3>
+        <p>Диплом с отличием (1996). Делаю сайты с учётом unit-экономики и логики покупателя.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🧪</div>
+        <h3>Инженер-тестировщик, АО Ростелеком</h3>
+        <p>Удостоверение 2025. Проверяю код и UX по чек-листам QA.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🤖</div>
+        <h3>AI-вайбкодинг</h3>
+        <p>36-часовой курс Zerocoder + сертификат по промпт-инжинирингу. Работаю с Claude Code, Ollama, Python.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="background:rgba(26,26,46,.3)">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>Что я <span class="gradient-text">делаю</span></h2>
+      <p>Три формата работы — от быстрого старта до полного цикла</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card service-card fade-in">
+        <div class="card-icon">📇</div>
+        <h3>Сайт-визитка</h3>
+        <div class="price">от 3 000 ₽</div>
+        <ul>
+          <li>1–3 экрана</li>
+          <li>Адаптивная вёрстка</li>
+          <li>Форма заявки</li>
+          <li>Срок: 2 дня</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Заказать</a>
+      </div>
+      <div class="card service-card fade-in" style="border-color:var(--accent)">
+        <div class="card-icon">🎯</div>
+        <h3>Продающий лендинг</h3>
+        <div class="price">от 7 000 ₽</div>
+        <ul>
+          <li>До 7 блоков</li>
+          <li>Структура AIDA / 4C</li>
+          <li>Базовое SEO</li>
+          <li>Срок: 4 дня</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Заказать</a>
+      </div>
+      <div class="card service-card fade-in">
+        <div class="card-icon">🚀</div>
+        <h3>Лендинг под ключ</h3>
+        <div class="price">от 15 000 ₽</div>
+        <ul>
+          <li>До 12 блоков</li>
+          <li>Тексты + аналитика ЦА</li>
+          <li>Интеграция CRM / Telegram</li>
+          <li>30 дней поддержки</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Заказать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>Квалификация и <span class="gradient-text">образование</span></h2>
+      <p>Путь от финансового образования к AI-разработке</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-title">Удостоверение инженера-тестировщика</div>
+        <div class="timeline-desc">АО «Ростелеком»</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-title">Сертификат по промпт-инжинирингу</div>
+        <div class="timeline-desc">Университет Zerocoder</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-title">Курс вайбкодинга (36 часов)</div>
+        <div class="timeline-desc">Университет Zerocoder</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-title">Python, сертификат с отличием</div>
+        <div class="timeline-desc">Платформа Stepik</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">1996</div>
+        <div class="timeline-title">Финансово-экономическое образование</div>
+        <div class="timeline-desc">Диплом с отличием</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:rgba(26,26,46,.3)">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>Обсудим ваш <span class="gradient-text">проект</span></h2>
+      <p>Отвечаю в течение 24 часов</p>
+    </div>
+    <div class="contact-grid">
+      <ul class="contact-list fade-in">
+        <li><div class="contact-icon">📧</div><div><a href="mailto:natv7607@rambler.ru">natv7607@rambler.ru</a></div></li>
+        <li><div class="contact-icon">📱</div><div><a href="tel:+79055100893">+7 905 510-08-93</a></div></li>
+        <li><div class="contact-icon">✈️</div><div><a href="https://t.me/Nataly7607" target="_blank">@Nataly7607</a></div></li>
+        <li><div class="contact-icon">💻</div><div><a href="https://github.com/Nataly7608" target="_blank">github.com/Nataly7608</a></div></li>
+        <li><div class="contact-icon">📍</div><div>Москва</div></li>
+      </ul>
+      <form class="fade-in" onsubmit="return submitForm(event)">
+        <input type="text" id="name" placeholder="Ваше имя" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="tel" id="phone" placeholder="Телефон">
+        <textarea id="message" placeholder="Опишите задачу" required></textarea>
+        <div class="error" id="error">Пожалуйста, заполните обязательные поля</div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Отправить</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Наталья Васкевич. Все права защищены.</p>
+    <p style="margin-top:12px">
+      <a href="https://t.me/Nataly7607" target="_blank">Telegram</a>
+      <a href="https://github.com/Nataly7608" target="_blank">GitHub</a>
+      <a href="mailto:natv7607@rambler.ru">Email</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Form validation
+function submitForm(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('message').value.trim();
+  const err = document.getElementById('error');
+  if (!name || !email || !msg) { err.style.display = 'block'; return false; }
+  err.style.display = 'none';
+  alert('Спасибо, ' + name + '! Свяжусь с вами в течение 24 часов.');
+  e.target.reset();
+  return false;
+}
+</script>
+</body>
+</html>
